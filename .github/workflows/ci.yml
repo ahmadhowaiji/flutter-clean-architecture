@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dart:
+    name: Dart format & analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Dart SDK
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed scripts/
+
+      - name: Analyze
+        run: dart analyze --fatal-warnings --fatal-infos scripts/
+
+  skill-validation:
+    name: Validate SKILL.md
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check SKILL.md exists and has name + description
+        run: |
+          if [ ! -f SKILL.md ]; then
+            echo "::error::SKILL.md is missing from the repository root"
+            exit 1
+          fi
+
+          python3 - <<'PY'
+          import sys
+
+          with open("SKILL.md", encoding="utf-8") as f:
+              lines = f.read().splitlines()
+
+          if not lines or lines[0].strip() != "---":
+              sys.exit("::error::SKILL.md must start with YAML frontmatter delimited by '---'")
+
+          end = None
+          for i in range(1, len(lines)):
+              if lines[i].strip() == "---":
+                  end = i
+                  break
+          if end is None:
+              sys.exit("::error::SKILL.md frontmatter is not terminated by '---'")
+
+          frontmatter = lines[1:end]
+          keys = {}
+          current = None
+          for line in frontmatter:
+              if line and not line[0].isspace() and ":" in line:
+                  key, _, rest = line.partition(":")
+                  current = key.strip()
+                  keys[current] = rest.strip()
+              elif current is not None and line.strip():
+                  # continuation of a folded/multi-line value (e.g. '>-')
+                  keys[current] = (keys[current] + " " + line.strip()).strip()
+
+          for field in ("name", "description"):
+              value = keys.get(field, "")
+              # Strip YAML block scalar indicators so '>-' alone counts as empty.
+              cleaned = value.lstrip(">|+-").strip()
+              if not cleaned:
+                  sys.exit(f"::error::SKILL.md frontmatter is missing a non-empty '{field}'")
+
+          print("SKILL.md frontmatter OK: name and description are present")
+          PY
