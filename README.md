@@ -23,7 +23,7 @@ The architecture is **domain-neutral** — use it for any kind of app.
 ## What's inside
 
 ```
-flutter-clean-mvvm-riverpod/
+flutter-clean-architecture/        # repo root = the skill (SKILL.md at top level)
 ├── SKILL.md                       # entry point: layer model + rules + navigation
 ├── reference/
 │   ├── architecture.md            # full architecture detail
@@ -43,15 +43,15 @@ needs it (progressive disclosure), so it costs almost nothing until used.
 Personal (all your projects):
 
 ```bash
-git clone https://github.com/<you>/flutter-clean-mvvm-riverpod \
-  ~/.claude/skills/flutter-clean-mvvm-riverpod
+git clone https://github.com/ahmadhowaiji/flutter-clean-architecture \
+  ~/.claude/skills/flutter-clean-architecture
 ```
 
 Project-scoped (commit it with the repo):
 
 ```bash
-git clone https://github.com/<you>/flutter-clean-mvvm-riverpod \
-  .claude/skills/flutter-clean-mvvm-riverpod
+git clone https://github.com/ahmadhowaiji/flutter-clean-architecture \
+  .claude/skills/flutter-clean-architecture
 ```
 
 Restart Claude Code if the `skills/` directory is newly created, then ask
@@ -59,9 +59,9 @@ Restart Claude Code if the `skills/` directory is newly created, then ask
 
 ### claude.ai / Claude API
 
-Zip the `flutter-clean-mvvm-riverpod/` folder (the folder as the archive root) and
-upload it under **Settings → Capabilities → Skills**, or via the Skills API. The
-same skill works across surfaces.
+Zip the repo so the folder is the archive root (`flutter-clean-architecture/` with
+`SKILL.md` inside), and upload it under **Settings → Capabilities → Skills**, or via
+the Skills API. The same skill works across surfaces.
 
 ## Use
 
@@ -69,7 +69,7 @@ Once installed, Claude applies it automatically when you work on Flutter code, o
 invoke it directly:
 
 ```
-/flutter-clean-mvvm-riverpod
+/flutter-clean-architecture
 ```
 
 Examples:

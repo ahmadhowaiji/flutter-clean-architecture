@@ -1,5 +1,5 @@
 ---
-name: flutter-clean-mvvm-riverpod
+name: flutter-clean-architecture
 description: >-
   Scaffold and review Flutter apps built with Clean Architecture + MVVM on
   Riverpod, Freezed, GoRouter, and result_dart, using a Command pattern for
