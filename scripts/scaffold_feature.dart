@@ -26,13 +26,42 @@ void main(List<String> args) {
 
   final files = <String, String>{
     'lib/domain/models/$snake/$snake.dart': _model(pascal, snake),
-    'lib/data/repositories/$snake/${snake}_repository.dart': _repoInterface(pascal, snake, pkg),
-    'lib/data/repositories/$snake/${snake}_repository_impl.dart': _repoImpl(pascal, snake, pkg),
-    'lib/data/repositories/$snake/local_${snake}_repository.dart': _repoLocal(pascal, snake, pkg),
-    'lib/data/services/remote/${snake}_remote_service.dart': _remoteService(pascal, snake, pkg),
-    'lib/providers/${snake}_repository_provider.dart': _provider(pascal, snake, pkg),
-    'lib/ui/views/$plural/view_models/${plural}_view_model.dart': _viewModel(pascal, snake, plural, pkg),
-    'lib/ui/views/$plural/widgets/${plural}_screen.dart': _screen(pascal, plural, pkg),
+    'lib/data/repositories/$snake/${snake}_repository.dart': _repoInterface(
+      pascal,
+      snake,
+      pkg,
+    ),
+    'lib/data/repositories/$snake/${snake}_repository_impl.dart': _repoImpl(
+      pascal,
+      snake,
+      pkg,
+    ),
+    'lib/data/repositories/$snake/local_${snake}_repository.dart': _repoLocal(
+      pascal,
+      snake,
+      pkg,
+    ),
+    'lib/data/services/remote/${snake}_remote_service.dart': _remoteService(
+      pascal,
+      snake,
+      pkg,
+    ),
+    'lib/providers/${snake}_repository_provider.dart': _provider(
+      pascal,
+      snake,
+      pkg,
+    ),
+    'lib/ui/views/$plural/view_models/${plural}_view_model.dart': _viewModel(
+      pascal,
+      snake,
+      plural,
+      pkg,
+    ),
+    'lib/ui/views/$plural/widgets/${plural}_screen.dart': _screen(
+      pascal,
+      plural,
+      pkg,
+    ),
   };
 
   var created = 0;
@@ -54,8 +83,12 @@ void main(List<String> args) {
     ..writeln('')
     ..writeln('Done: $created created, $skipped skipped.')
     ..writeln('Next:')
-    ..writeln('  1. Add AppRoutes.$plural + a GoRoute in lib/routing/app_router.dart')
-    ..writeln('  2. Add strings to every lib/l10n/app_<locale>.arb, then: flutter gen-l10n')
+    ..writeln(
+      '  1. Add AppRoutes.$plural + a GoRoute in lib/routing/app_router.dart',
+    )
+    ..writeln(
+      '  2. Add strings to every lib/l10n/app_<locale>.arb, then: flutter gen-l10n',
+    )
     ..writeln('  3. Override ${snake}RepositoryProvider in main_local.dart')
     ..writeln('  4. dart run build_runner build --delete-conflicting-outputs');
 }
@@ -80,7 +113,8 @@ String _toSnakeCase(String pascal) => pascal
     .replaceAllMapped(RegExp(r'(?<=[a-z0-9])([A-Z])'), (m) => '_${m.group(1)}')
     .toLowerCase();
 
-String _model(String P, String s) => '''
+String _model(String P, String s) =>
+    '''
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part '$s.freezed.dart';
@@ -98,7 +132,8 @@ sealed class $P with _\$$P {
 }
 ''';
 
-String _repoInterface(String P, String s, String pkg) => '''
+String _repoInterface(String P, String s, String pkg) =>
+    '''
 import 'package:result_dart/result_dart.dart';
 import 'package:$pkg/domain/models/$s/$s.dart';
 
@@ -108,7 +143,8 @@ abstract class ${P}Repository {
 }
 ''';
 
-String _remoteService(String P, String s, String pkg) => '''
+String _remoteService(String P, String s, String pkg) =>
+    '''
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:$pkg/data/errors/api_exception.dart';
@@ -131,7 +167,8 @@ class ${P}RemoteService {
 }
 ''';
 
-String _repoImpl(String P, String s, String pkg) => '''
+String _repoImpl(String P, String s, String pkg) =>
+    '''
 import 'package:result_dart/result_dart.dart';
 import 'package:$pkg/data/services/remote/${s}_remote_service.dart';
 import 'package:$pkg/domain/errors/app_exception.dart';
@@ -164,7 +201,8 @@ class ${P}RepositoryImpl implements ${P}Repository {
 }
 ''';
 
-String _repoLocal(String P, String s, String pkg) => '''
+String _repoLocal(String P, String s, String pkg) =>
+    '''
 import 'package:result_dart/result_dart.dart';
 import 'package:$pkg/domain/models/$s/$s.dart';
 import '${s}_repository.dart';
@@ -180,7 +218,8 @@ class Local${P}Repository implements ${P}Repository {
 }
 ''';
 
-String _provider(String P, String s, String pkg) => '''
+String _provider(String P, String s, String pkg) =>
+    '''
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:$pkg/data/repositories/$s/${s}_repository.dart';
 import 'package:$pkg/data/repositories/$s/${s}_repository_impl.dart';
@@ -198,7 +237,8 @@ ${P}Repository ${s}Repository(Ref ref) =>
     ${P}RepositoryImpl(remoteService: ref.watch(${s}RemoteServiceProvider));
 ''';
 
-String _viewModel(String P, String s, String plural, String pkg) => '''
+String _viewModel(String P, String s, String plural, String pkg) =>
+    '''
 import 'dart:async';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -236,7 +276,8 @@ class ${P}sViewModel extends _\$${P}sViewModel {
 }
 ''';
 
-String _screen(String P, String plural, String pkg) => '''
+String _screen(String P, String plural, String pkg) =>
+    '''
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:$pkg/l10n/app_localizations.dart';
